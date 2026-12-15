@@ -7,9 +7,11 @@ A full-stack, responsive **Candidate Recruitment Workflow** portal built with **
 ## 1. Important Context & Assumptions
 
 ### Missing External Reference Files
-The original assignment prompt referenced 7 external supplied files (*Task Brief, Learning Guide, Dataset Guide, Mock Input, Practice Data*, and 2 remaining files). Those files were **not present** in `C:\sakshi\Recruitment-portal` or elsewhere on the local machine. After confirming with the user (`"haa bana do"`), this implementation was designed using explicit, transparent simulated specifications and datasets stored under `data/` so every workflow feature can be inspected, tested, and verified end-to-end.
+
+The original assignment prompt referenced 7 external supplied files (*Task Brief, Learning Guide, Dataset Guide, Mock Input, Practice Data*, and 2 remaining files). Those files were **not present** in `C:\sakshi\Recruitment-portal` or elsewhere on the local machine. After user confirmation, this implementation was designed using explicit, transparent simulated specifications and datasets stored under `data/` so every workflow feature can be inspected, tested, and verified end-to-end.
 
 ### Key Assumptions
+
 - **Single-Organization Simulated Portal**: Roles (`Recruiter`, `Hiring Manager`, `Candidate`) operate within a unified simulated workspace without requiring external OAuth/JWT login walls, while recording the `actor` name on every audit timeline event.
 - **Resume Attachment Simulation**: To avoid storing arbitrary binary files on disk, the portal validates resume filename extensions (`.pdf`, `.doc`, `.docx`) and stores metadata + professional summary text.
 - **Currency & Locale**: Simulated job salary bands and expected compensation default to `INR`, formatted cleanly via `Intl.NumberFormat`.
@@ -31,7 +33,7 @@ Recruitment-portal/
 │   ├── jobs.json                      # 5 simulated open job requisitions
 │   ├── mock-input.json                # Valid & intentionally invalid candidate payloads
 │   ├── practice-data.json             # 8-candidate cohort spanning all 8 workflow stages
-│   └── runtime-candidates.json        # Auto-created live persistence store (gitignored/runtime)
+│   └── runtime-candidates.json        # Auto-created live persistence store
 ├── server/
 │   ├── package.json
 │   ├── src/
@@ -66,7 +68,9 @@ Recruitment-portal/
 ## 3. Workflow Design & Technical Decisions
 
 ### Finite-State Pipeline (`server/src/workflow.js`)
+
 Every candidate moves through a strict directed workflow:
+
 - `Applied` → `Screening`, `Rejected`, `Withdrawn`
 - `Screening` → `Interview`, `Assessment`, `Rejected`, `Withdrawn`
 - `Interview` → `Assessment`, `Offer`, `Rejected`, `Withdrawn`
@@ -75,6 +79,7 @@ Every candidate moves through a strict directed workflow:
 - **Terminal Stages** (`Hired`, `Rejected`, `Withdrawn`): Locked against further transitions (`HTTP 409 Conflict`) and interview/offer mutations.
 
 ### Validation Rules (`server/src/validation.js` & `ApplicationWizard.jsx`)
+
 - **Profile & Contact**: Name (2–100 chars), email format + duplicate active application check per `(email, jobId)`, phone (8–15 digits), valid `http(s)` portfolio/LinkedIn URLs, notice period (`0–180` days).
 - **Experience & Resume**: Years of experience (`0–50`), 1–20 skills, resume extension `.pdf`/`.doc`/`.docx`, professional summary (`>= 20` chars).
 - **Screening & Compensation**: Screening answer (`>= 15` chars), positive salary bounds with `expectedSalaryMax >= expectedSalaryMin`, mandatory declaration confirmation.
@@ -93,28 +98,35 @@ Every candidate moves through a strict directed workflow:
 ## 5. How to Run & Test
 
 ### Prerequisites
+
 - Node.js 20+ (verified on Node `v26.2.0` and npm `11.13.0`)
 
 ### Install Dependencies
+
 ```bash
 npm run install:all
 ```
 
 ### Build & Run Production Server (Single Port `4000`)
+
 ```bash
 npm run build
 npm start
 ```
-Then open **http://localhost:4000** in your browser.
+
+Then open `http://localhost:4000` in your browser.
 
 ### Development Mode (Hot Reload)
+
 Run backend and frontend dev servers in separate terminals:
+
 ```bash
 npm run dev:server
 npm run dev:client
 ```
 
 ### Run Automated Tests
+
 ```bash
 npm test
 ```
@@ -129,5 +141,5 @@ npm test
   - Validation rejection checks on all `data/mock-input.json` invalid payloads (bad email/phone/negative experience/`.exe` resume, salary inversion, empty skills, unchecked declaration).
   - Full schema validation of all 8 `data/practice-data.json` cohort records across all 8 pipeline stages.
   - End-to-end HTTP API integration tests covering `POST /api/candidates`, duplicate detection (`400`), illegal stage jumps (`409`), full `Applied -> Screening -> Interview -> Assessment -> Offer -> Hired` lifecycle, terminal lock (`409`), interview scheduling, evaluation scorecards, candidate tracker lookup, mock dataset import, practice reset, and deletion.
-- **Frontend Production Build (`npm run build`)**: Clean Vite bundle (`dist/index.html`, `dist/assets/*.css`, `dist/assets/*.js`).
+- **Frontend Production Build (`npm run build`)**: Clean Vite bundle (`dist/index.html`, `dist/assets/index-B8804OS2.css`, `dist/assets/index-BepMSD8z.js`).
 - **Live Server & Frontend Verification (`http://localhost:4000`)**: Verified running Express server serving the built Vite SPA (`/` + static JS/CSS bundles) and live API endpoints (`/api/health`, `/api/jobs`, `/api/candidates`, `/api/datasets`, `/api/candidates/track`, and validation rejections). *(Note: Automated headless Chrome DevTools verification was skipped because Chrome remote debugging was not active in the local environment; manual browser inspection at `http://localhost:4000` is recommended.)*
