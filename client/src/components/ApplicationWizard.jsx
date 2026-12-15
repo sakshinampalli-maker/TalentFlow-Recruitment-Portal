@@ -408,7 +408,7 @@ export function ApplicationWizard({
         <div>
           <h1 className="page-title">Candidate Application Workflow</h1>
           <p className="page-subtitle">
-            Complete the 5 guided stages below. Every field is validated client-side and server-side.
+            Complete the 5 guided stages below. Every field is validated across each step and persisted locally in your browser.
           </p>
         </div>
         {mockInputs.length > 0 && (

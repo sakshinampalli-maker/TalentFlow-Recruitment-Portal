@@ -117,7 +117,7 @@ export function DatasetLab({
         <div>
           <h1 className="page-title">Datasets & Validation Lab</h1>
           <p className="page-subtitle">
-            Inspect simulated Mock Input and Practice Data cohorts, and interactively verify server validation & workflow guardrails.
+            Inspect simulated Mock Input and Practice Data cohorts, and interactively verify validation & workflow guardrails.
           </p>
         </div>
         <button
@@ -198,10 +198,10 @@ export function DatasetLab({
             }}
           >
             <ShieldAlert size={17} />
-            Live Server Validation & Guardrail Checks
+            Live Validation & Guardrail Checks
           </h2>
           <p className="field-hint" style={{ marginTop: 0 }}>
-            Submit intentionally invalid mock payloads and illegal stage jumps directly against the live Express API.
+            Submit intentionally invalid mock payloads and illegal stage jumps against the client-side validation & workflow engine.
           </p>
 
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>

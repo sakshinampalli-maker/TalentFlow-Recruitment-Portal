@@ -49,7 +49,7 @@ export function App() {
       setDatasets(dsRes);
     } catch (err) {
       setLoadError(
-        err.message || 'Unable to connect to the Recruitment Portal API.'
+        err.message || 'Unable to load Recruitment Portal demo data.'
       );
     } finally {
       setLoading(false);
